@@ -4,6 +4,8 @@
 
 **Your Mac is slow. WhySoSlow tells you why, in one sentence, with one button to fix it.**
 
+**[⬇ Download for Mac](https://github.com/danielamram/whysoslow/releases/latest/download/WhySoSlow.dmg)** · free and open source · macOS 14 or later
+
 <p align="center"><img src="docs/images/popover-low-power.png" width="366" alt="WhySoSlow's menu: Low Power Mode is on, so your Mac is running slower on purpose. Button: Open Battery Settings."></p>
 
 It sits in your menu bar. The icon stays plain when nothing is wrong and turns orange when something is slowing your Mac down (red when it's serious). Activity Monitor, Stats and iStat Menus show numbers and graphs; WhySoSlow names the cause.
@@ -12,11 +14,11 @@ It sits in your menu bar. The icon stays plain when nothing is wrong and turns o
 
 **Download** (easiest)
 
-1. Download `WhySoSlow-x.y.z.zip` from the [latest release](https://github.com/danielamram/whysoslow/releases/latest).
-2. Double-click the zip in Finder, then drag **WhySoSlow** into Applications.
-3. Open it. The icon appears in the menu bar, not the Dock.
+1. [Download WhySoSlow.dmg](https://github.com/danielamram/whysoslow/releases/latest/download/WhySoSlow.dmg).
+2. Open it and drag **WhySoSlow** onto the Applications folder next to it.
+3. Open WhySoSlow from Applications. A short welcome shows where its icon is in the menu bar.
 
-It's signed and notarized by Apple, so it opens without warnings. Unzip it with Finder: some other unzip tools break the app's signature, and macOS then refuses to open it.
+It's signed and notarized by Apple, so it opens without warnings.
 
 **Homebrew**
 

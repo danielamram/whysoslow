@@ -22,6 +22,8 @@ struct WhySoSlowApp: App {
         // Start sampling at launch, not when the popover first opens.
         sharedMonitor.start()
         _ = updaterController
+        // After launch finishes, so the window can come to the front.
+        DispatchQueue.main.async { showWelcomeOnFirstLaunch() }
     }
 }
 

@@ -36,14 +36,27 @@ spctl -a -vv "$APP"
 "$SPARKLE_BIN/generate_appcast" "$DIST" \
   --download-url-prefix "https://github.com/danielamram/whysoslow/releases/download/v$VERSION/"
 
+# A DMG for people (open it, drag the app to Applications), made after the appcast so Sparkle
+# keeps using the zip. Its name has no version, so .../releases/latest/download/WhySoSlow.dmg
+# always works as a download link.
+DMG="$DIST/WhySoSlow.dmg"
+STAGE=$(mktemp -d)
+cp -R "$APP" "$STAGE/" && ln -s /Applications "$STAGE/Applications"
+hdiutil create -volname WhySoSlow -srcfolder "$STAGE" -ov -format UDZO "$DMG" -quiet
+rm -rf "$STAGE"
+codesign --sign "Developer ID Application" --timestamp "$DMG"
+xcrun notarytool submit "$DMG" --keychain-profile "$PROFILE" --wait
+xcrun stapler staple "$DMG"
+spctl -a -vv -t open --context context:primary-signature "$DMG"
+
 SHA=$(shasum -a 256 "$DIST/$ZIP" | cut -d' ' -f1)
 sed -e "s/^  version \".*\"/  version \"$VERSION\"/" -e "s/^  sha256 \".*\"/  sha256 \"$SHA\"/" \
   packaging/homebrew/whysoslow.rb > "$DIST/whysoslow.rb"
 
 cat <<MSG
 
-Ready in $DIST/: $ZIP, appcast.xml, whysoslow.rb
+Ready in $DIST/: $ZIP, WhySoSlow.dmg, appcast.xml, whysoslow.rb
 To publish (only after Daniel says go):
-  gh release create v$VERSION $DIST/$ZIP $DIST/appcast.xml --title "WhySoSlow $VERSION"
+  gh release create v$VERSION $DIST/$ZIP $DMG $DIST/appcast.xml --title "WhySoSlow $VERSION"
   copy $DIST/whysoslow.rb to Casks/whysoslow.rb in danielamram/homebrew-tap and push
 MSG
