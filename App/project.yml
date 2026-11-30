@@ -1,0 +1,44 @@
+name: WhySoSlow
+options:
+  bundleIdPrefix: app.whysoslow
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  WhySoSlow:
+    path: ..
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.1
+targets:
+  WhySoSlow:
+    type: application
+    platform: macOS
+    sources: [WhySoSlow]
+    dependencies:
+      - package: WhySoSlow
+        product: WhySoSlowCore
+      - package: Sparkle
+    info:
+      path: WhySoSlow/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: WhySoSlow
+        LSApplicationCategoryType: public.app-category.utilities
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Sparkle: the appcast is attached to every GitHub release.
+        SUFeedURL: https://github.com/danielamram/whysoslow/releases/latest/download/appcast.xml
+        SUPublicEDKey: pcoizuzwzS1o7q6D8D7bc6hw9pHGiWvl/RXUBQHws1g=
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.whysoslow.WhySoSlow
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        ENABLE_HARDENED_RUNTIME: YES
+        # Hardened runtime only loads Sparkle.framework from the same team, so ad-hoc builds can't launch.
+        CODE_SIGN_IDENTITY: "Developer ID Application"
+        DEVELOPMENT_TEAM: P75UY3M282
+        CODE_SIGN_STYLE: Manual
+        OTHER_CODE_SIGN_FLAGS: --timestamp

@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+.superpowers/
+App/WhySoSlow.xcodeproj/
+App/build/
+DerivedData/
+.DS_Store
+App/WhySoSlow/Info.plist
+dist/
+
+# Working notes stay private (full history on the local branch private-history).
+docs/*.md

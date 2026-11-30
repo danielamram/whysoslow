@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the core
+        run: swift test
+      - name: Build and analyze the app (unsigned)
+        run: |
+          brew install xcodegen
+          cd App && xcodegen generate
+          for config in Debug Release; do
+            xcodebuild -project WhySoSlow.xcodeproj -scheme WhySoSlow -configuration "$config" \
+              -destination "generic/platform=macOS" CODE_SIGNING_ALLOWED=NO build analyze
+          done
