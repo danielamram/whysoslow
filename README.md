@@ -11,10 +11,11 @@ It sits in your menu bar. The icon stays plain when nothing is wrong and turns o
 ## Install
 
 ```sh
+brew trust danielamram/tap
 brew install danielamram/tap/whysoslow
 ```
 
-Or download the zip from [Releases](https://github.com/danielamram/whysoslow/releases). WhySoSlow updates itself (via [Sparkle](https://sparkle-project.org)); "Check for Updates…" is in the gear menu.
+The first line is needed once: newer Homebrew asks you to trust a tap before installing from it. Or download the zip from [Releases](https://github.com/danielamram/whysoslow/releases), unzip it and drag WhySoSlow to Applications. WhySoSlow updates itself (via [Sparkle](https://sparkle-project.org)); "Check for Updates…" is in the gear menu.
 
 ## What it notices
 
