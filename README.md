@@ -10,12 +10,26 @@ It sits in your menu bar. The icon stays plain when nothing is wrong and turns o
 
 ## Install
 
+**Download** (easiest)
+
+1. Download `WhySoSlow-x.y.z.zip` from the [latest release](https://github.com/danielamram/whysoslow/releases/latest).
+2. Double-click the zip in Finder, then drag **WhySoSlow** into Applications.
+3. Open it. The icon appears in the menu bar, not the Dock.
+
+It's signed and notarized by Apple, so it opens without warnings. Unzip it with Finder: some other unzip tools break the app's signature, and macOS then refuses to open it.
+
+**Homebrew**
+
+Run these one at a time in Terminal:
+
 ```sh
 brew trust danielamram/tap
 brew install danielamram/tap/whysoslow
 ```
 
-The first line is needed once: newer Homebrew asks you to trust a tap before installing from it. Or download the zip from [Releases](https://github.com/danielamram/whysoslow/releases), unzip it and drag WhySoSlow to Applications. WhySoSlow updates itself (via [Sparkle](https://sparkle-project.org)); "Check for Updates…" is in the gear menu.
+Newer Homebrew needs the first line once, before it installs from a personal tap. If it says `Unknown command: trust`, your Homebrew is older: skip it and run the second line.
+
+Either way, WhySoSlow updates itself (via [Sparkle](https://sparkle-project.org)). "Check for Updates…" is in the gear menu. Needs macOS 14 or later, Apple silicon or Intel.
 
 ## What it notices
 
@@ -39,10 +53,6 @@ Helper processes count toward their app (40 Chrome helpers are "Google Chrome"),
 - No analytics. The only network request is the update check to GitHub, which asks your permission first and can be switched off.
 - No admin password and no background helper.
 - Nothing happens without a click. "Quit" asks the app to quit normally, so it can still ask you to save.
-
-## Requirements
-
-macOS 14 or later, Apple silicon or Intel.
 
 ## Build
 
